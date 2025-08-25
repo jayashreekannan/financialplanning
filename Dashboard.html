@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Financial Planning</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Welcome to Your Dashboard</h1>
+  </header>
+  <main class="form-container">
+    <form id="financeForm">
+      <label for="income">Monthly Income (₹)</label>
+      <input type="number" id="income" required />
+
+      <label for="expense">Monthly Expenses (₹)</label>
+      <input type="number" id="expense" required />
+
+      <button type="submit" class="btn">Generate Report</button>
+    </form>
+
+    <div id="report" class="report-section"></div>
+  </main>
+  <script>
+    const financeForm = document.getElementById("financeForm");
+    const reportDiv = document.getElementById("report");
+
+    financeForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const income = parseFloat(document.getElementById("income").value);
+      const expense = parseFloat(document.getElementById("expense").value);
+
+      const savings = income - expense;
+      const advice = savings > 0 
+        ? `Great! You're saving ₹${savings} this month.`
+        : `You're overspending by ₹${Math.abs(savings)}. Consider reducing expenses.`;
+
+      reportDiv.innerHTML = `
+        <h3>Monthly Report</h3>
+        <p><strong>Income:</strong> ₹${income}</p>
+        <p><strong>Expenses:</strong> ₹${expense}</p>
+        <p><strong>Savings:</strong> ₹${savings}</p>
+        <p class="advice">${advice}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
